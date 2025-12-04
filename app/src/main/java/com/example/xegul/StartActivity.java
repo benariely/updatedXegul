@@ -1,26 +1,36 @@
 package com.example.xegul;
 
+import android.content.Intent;
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
+import android.widget.Button;
+import android.widget.EditText;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class StartActivity extends AppCompatActivity {
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_start);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        EditText etPlayer1 = findViewById(R.id.etPlayer1Name);
+        EditText etPlayer2 = findViewById(R.id.etPlayer2Name);
+        Button btnStartGame = findViewById(R.id.button);
+
+        btnStartGame.setOnClickListener(v -> {
+            String player1 = etPlayer1.getText().toString();
+            String player2 = etPlayer2.getText().toString();
+
+            Intent intent = new Intent(StartActivity.this, MainActivity.class);
+            intent.putExtra("player1", player1);
+            intent.putExtra("player2", player2);
+            startActivity(intent);
         });
+
+
+        }
+    private void startTimer() {
+        ThreadExample threadExample = new ThreadExample();
+        threadExample.start();
     }
 
-    //
 }

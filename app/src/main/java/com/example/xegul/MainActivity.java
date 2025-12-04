@@ -44,7 +44,13 @@ public class MainActivity extends AppCompatActivity {
         }
         if (tic.checkWin())
         {
-            Toast.makeText(this, "Winner", Toast.LENGTH_SHORT).show();
+            String player1 = getIntent().getStringExtra("player1");
+            String player2 = getIntent().getStringExtra("player2");
+            if(tic.getCurrentPlayer() == 1)
+
+                Toast.makeText(this, "Winner is " + player2, Toast.LENGTH_SHORT).show();
+            else
+            Toast.makeText(this, "Winner is " + player1, Toast.LENGTH_SHORT).show();
 
 
         }
